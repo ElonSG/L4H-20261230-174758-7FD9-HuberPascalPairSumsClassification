@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Row zero has the representative one at index zero. Row seven ends at index three. The collision at row seven uses the double at index two. Row zero has only the doubled entry.",
+      "clause": "pair-domain",
+      "conclusion": "Each distinct row coefficient has one representative in the half row by symmetry and strict increase. The filtered pairs enumerate exactly the unordered pairs with repetitions.",
+      "definitions": "Natural division by two computes the required floor in the half-row bound. The filtered Cartesian square retains pairs whose first index is no larger than the second.",
+      "dependencies": "Reflection of binomial coefficients and strict increase to the midpoint justify using just this interval. The half row comprises distinct coefficients, so index pairs encode value pairs without additional identifications.",
+      "hypotheses": "The domain includes zero and uses no additional even-row restriction. Equality of the indices is permitted and supplies pairs with a repeated binomial entry.",
+      "nonvacuity": "The half-row index set is nonempty in every row because zero belongs to it. The diagonal pair at index zero is present for every row, including the smallest row.",
+      "quantifiers": "Each natural row uses every index from zero through its own integer midpoint. Each pair has both indices in the same half row and is tested once in weak order.",
+      "scope_and_credit": "The half-row restriction is given explicitly in lines ten and eleven of Huber’s edition. Line eleven of the fixed record explicitly shows the weak order on the summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row six the pairs with indices zero and three, and one and two, both contribute 21 only once.",
+      "clause": "sumset",
+      "conclusion": "The cardinality measures the distinct sums rather than the number of pairs that realize them.",
+      "definitions": "The image takes the sum of the two natural binomial coefficients and counts each distinct image value once.",
+      "dependencies": "Finset image removes repeated values while Nat.choose supplies the stated coefficients.",
+      "hypotheses": "The pair ordering and midpoint bounds hold before applying addition.",
+      "nonvacuity": "The duplicated-index pair at row zero contributes the single sum two.",
+      "quantifiers": "For each natural row, the image runs over precisely all of its filtered ordered index representatives.",
+      "scope_and_credit": "Lines five and eleven define this image set and the cardinality measured by Huber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At six and seven the two repeated sums are 21 and 42 respectively.",
+      "clause": "listed",
+      "conclusion": "All four values are included in the tested list independently of the infinite families.",
+      "definitions": "The finite disjunction contains exactly six, seven, nineteen and fifty-two.",
+      "dependencies": "The bounded word-for-word computation and the displayed explicit witnesses verify the isolated cases.",
+      "hypotheses": "No square-root parameter is needed to enter via one of the four fixed rows.",
+      "nonvacuity": "Rows nineteen and fifty-two have exact equalities giving two distinct witnessing pairs.",
+      "quantifiers": "Each natural row is compared with the four fixed exceptional values.",
+      "scope_and_credit": "The isolated values are specified in lines eight and fourteen of the fixed entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter four the generated rows are twelve, thirteen and fourteen. The square sixteen contributes rows twelve, thirteen and fourteen, with fifteen outside the branch.",
+      "clause": "families",
+      "conclusion": "Membership through this branch means lying immediately before a qualifying square by one of three offsets. The additive equalities encode exactly the three specified square offsets.",
+      "definitions": "The parameter is at least four and its square is used in each of the three alternatives. The three alternatives add two, three or four to the row number and compare with the square.",
+      "dependencies": "Natural roots at least four represent exactly the positive integer parameters required by the source. Using addition to the row avoids any possible natural-number subtraction truncation.",
+      "hypotheses": "The cutoff excludes the earlier squares from the family branches, leaving small listed rows explicit. The parameter restriction makes all three square-minus-offset row numbers nonnegative.",
+      "nonvacuity": "The family branch begins with explicit collisions at all three of its first rows. Each of the three source identities has a witnessing row at the first qualifying parameter.",
+      "quantifiers": "A single natural d is existentially chosen for membership in a quadratic family. For a row in a quadratic branch one of the three offset equalities must hold for the same witness.",
+      "scope_and_credit": "Lines six, seven and fourteen give the families and their starting parameter. The three offsets are stated explicitly in lines seven and fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes row zero and extends beyond row one thousand, the last row of the finite check.",
+      "clause": "equivalence",
+      "conclusion": "Both necessity and sufficiency are required, including exclusion at unlisted rows outside the computed range.",
+      "definitions": "A defective row is exactly one whose sumset cardinality is strictly below the pair capacity.",
+      "dependencies": "Prior short-span and bounded-row results do not exclude arbitrary collisions at all other rows.",
+      "hypotheses": "The two branches compare the same sumset to the same four isolated cases and three square offsets.",
+      "nonvacuity": "The many explicit finite collisions show that the list-to-defect direction has genuine instances.",
+      "quantifiers": "The target universally quantifies over all natural row numbers with no cutoff.",
+      "scope_and_credit": "Line fourteen is Huber’s explicit classification conjecture, credited in the source binding.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efd533a6ab20154c546271cb0ddc74a479a2ea3ef48e9d38524bb355d50b2382",
+  "repository": "lean4human/L4H-20261230-174758-7FD9-HuberPascalPairSumsClassification",
+  "reviewer_operation": "site-review-k-dD4HJ7pQF8eZEMF6ewzs5Xt-to1-YRBu99rJR_SIM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proposition compares the finite sumset cardinality with the count of weakly ordered pairs for every natural row. It lists exactly the four explicit values and the three positive-square offsets from parameter four. The verified boundary examples, the pinned early-range necessity proof and the short-span reductions leave the global converse open. The compiled target preserves both directions. The newly cited frozen reduction requires a remaining short-span polynomial premise above its checked range and a separate long-span premise. Neither is discharged at the cited declaration. https://github.com/lefttosolve2/open-math-agents/blob/a8e7d75a9036b491e0000bf68d5cc0a7d0df2c76/reductions/oeis-a394957.R1.H2.R2.lean#L2953-L2994 The exact supplied Lean and manuscript digests were checked. Both language versions retain the same half-row convention, cutoff or unrestricted domain, and arithmetic conditions.",
+  "source_digest": "a607627bf5517518b977285cf2290e9dc8369321e6a323eb9365beea3d765ae9",
+  "target_id": "proposition"
+}
