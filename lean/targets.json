@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-174758-7FD9-HuberPascalPairSumsClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2d891580bd42a53f5efee5c5e584a965a0680fb5908a66a85df99bd1ff4ade00",
+      "source": {
+        "revision": "2c7243d75007bffe593d26b24f46803793631694",
+        "path": "README.md",
+        "sha256": "a607627bf5517518b977285cf2290e9dc8369321e6a323eb9365beea3d765ae9",
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "OEIS A394957, revision fifteen, lines five, eleven and fourteen. Nonmaximal pair sums and the proposed complete list.",
+        "prior_credit": "Felix Huber stated the finite observation and full conjecture. The Lean reduction by PieLord757 gives the listed direction, and Jakeybakeypants proves necessity through row four hundred."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$ put $h=\\lfloor n/2\\rfloor$ and $B_k=\\binom{n}{k}$. The distinct entries in row $n$ of Pascal's triangle are $B_0,\\ldots,B_h$. Form the set\n$$S_n=\\{B_i+B_j:0\\le i\\le j\\le h\\},\\qquad M_n=\\binom{h+2}{2}.$$\nA pair may use the same entry twice. Each pair is unordered and each sum is counted only once. There are $M_n$ pairs.\n\nLet $$L=\\{6,7,19,52\\}\\cup\\{d^2-t:d\\in\\mathbb Z,\\ d\\ge4,\\ t\\in\\{2,3,4\\}\\}.$$ Is it true for every integer $n\\ge0$ that\n$$|S_n|<M_n\\quad\\Longleftrightarrow\\quad n\\in L\\,?$$",
+          "title": "Which Pascal rows have repeated pair sums?",
+          "value": "Classify all rows with repeated unordered pair sums, including arbitrarily large index separations."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，令 $h=\\lfloor n/2\\rfloor$，$B_k=\\binom{n}{k}$。杨辉三角第 $n$ 行的互异系数为 $B_0,\\ldots,B_h$。记\n$$S_n=\\{B_i+B_j:0\\le i\\le j\\le h\\},\\qquad M_n=\\binom{h+2}{2}.$$\n可以把同一个系数与自身相加。数对不计顺序，相同的和只计一次。这样的数对共有 $M_n$ 个。\n\n令 $$L=\\{6,7,19,52\\}\\cup\\{d^2-t:d\\in\\mathbb Z,\\ d\\ge4,\\ t\\in\\{2,3,4\\}\\}.$$ 是否对每个整数 $n\\ge0$ 都有\n$$|S_n|<M_n\\quad\\Longleftrightarrow\\quad n\\in L\\,?$$",
+          "title": "帕斯卡三角形的哪些行有重复的两两和？",
+          "value": "对所有存在不同无序数对等和的行作分类，包括下标间距任意大的情形。"
+        }
+      }
+    }
+  }
 }
