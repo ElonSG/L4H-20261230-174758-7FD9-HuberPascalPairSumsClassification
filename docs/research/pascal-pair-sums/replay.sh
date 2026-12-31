@@ -23,14 +23,15 @@ cp "$target" "$source_dir/PascalListedRows.lean" "$source_dir/PascalOffsetBound.
     "$source_dir/PascalWeightedDrop.lean" "$source_dir/PascalGapBound.lean" \
     "$source_dir/PascalGeometricWindow.lean" "$source_dir/PascalCollisionAsymptotic.lean" \
     "$source_dir/PascalCollisionStrip.lean" "$source_dir/PascalCollisionQuantitative.lean" \
-    "$source_dir/PascalCollisionFiniteness.lean" "$work_dir/"
+    "$source_dir/PascalCollisionFiniteness.lean" "$source_dir/PascalBalancedFiniteness.lean" "$work_dir/"
 cd "$lean_env"
 lake env sh -ec '
     export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
     lean --version
     for module in Target PascalListedRows PascalOffsetBound PascalWeightedDrop \
         PascalGapBound PascalGeometricWindow PascalCollisionAsymptotic \
-        PascalCollisionStrip PascalCollisionQuantitative PascalCollisionFiniteness; do
+        PascalCollisionStrip PascalCollisionQuantitative PascalCollisionFiniteness \
+        PascalBalancedFiniteness; do
         lean --root="$1" --trust=0 -DwarningAsError=true \
             -o "$1/$module.olean" "$1/$module.lean"
         leanchecker -v "$module"

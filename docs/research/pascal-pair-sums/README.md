@@ -270,3 +270,12 @@ points at infinity include the conjugates of the limiting slope. The
 single quadratic case reduces to a cubic with three points at infinity.
 Siegel's theorem proves finiteness for each fixed unequal shape.
 [Written argument and Lean checks](fixed-shape-finiteness.md)
+
+## Row count for every fixed span
+
+The fourth coefficient of the balanced residual pins its integer
+displacement from a square to a fixed finite set. Evaluation at zero
+offset excludes an identically zero residual outside Huber's three
+known balanced families. Together with the unequal-shape result, this
+gives $3\sqrt N+O_D(1)$ collision rows through $N$ for every fixed
+span limit $D\ge4$. [Written proof and exact replay](balanced-finiteness.md)
