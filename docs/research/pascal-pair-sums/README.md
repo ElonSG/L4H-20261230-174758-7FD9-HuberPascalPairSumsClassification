@@ -253,3 +253,12 @@ PascalCollisionAsymptotic.lean. The written balanced case gives a
 square-root row count for each such shape. Together the bounds give
 density zero for rows with any collision of fixed bounded span.
 [Asymptotic result and exact examples](asymptotic.md)
+
+## Quantitative row bound for fixed span
+
+The inverse-offset estimate and the algebraicity of the affine slope
+give polynomial spacing of unequal-gap collisions. Roth's theorem then
+gives a subpolynomial bound in each such fixed shape. Together with the
+balanced shapes this yields a sharp square-root bound on the number of
+collision rows up to $N$ for any fixed span limit of at least two.
+[Proof and Lean replay](quantitative.md)
