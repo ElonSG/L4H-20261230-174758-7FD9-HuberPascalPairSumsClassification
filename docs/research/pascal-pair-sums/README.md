@@ -285,3 +285,10 @@ span limit $D\ge4$. [Written proof and exact replay](balanced-finiteness.md)
 The collision $\binom ni+\binom n{i+3}=2\binom n{i+2}$ with $i+3\le\lfloor n/2\rfloor$ occurs exactly at $(n,i)=(19,4)$ by the four-curve computation described in [the proof note](span-three.md). The Lean replay checks the reduction and its consequences given the four coordinate lists. Run `python verify-span-three.py` in the SageMath 10.10 Python environment to reproduce [the complete point lists and the exact binomial check](span-three-sage-output.txt).
 
 The same [proof note](span-three.md#the-two-other-possible-inner-pairs) and `PascalAllSpanThree.lean` cover the other two inner pairs. For span three, the complete set of rows is therefore $\{19\}\cup\{v^2-3:v\ge3\}$.
+
+## Span four
+
+An outer pair at distance four can collide only with the repeated
+midpoint. Its row is \(n=v^2-4\) for an integer \(v\ge4\). The Lean
+theorem `PascalSpanFour.complete` checks every inner shape and every
+offset. [Proof, replay, and sources](span-four.md)
