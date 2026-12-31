@@ -871,6 +871,76 @@
         "role": "data",
         "roots": []
       }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSevenShort.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSevenSmall.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSevenBounded.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-seven-generate-brackets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-seven.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     }
   ]
 }

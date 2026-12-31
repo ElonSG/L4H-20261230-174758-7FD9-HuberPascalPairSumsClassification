@@ -305,3 +305,9 @@ sources](span-five.md)
 No folded half-row collision has outer indices at distance six.
 `PascalSpanSixComplete.complete` covers all fifteen inner pairs.
 [Proof, replay and sources](span-six.md)
+
+## Span seven
+
+All 21 inner pairs are excluded for offsets up to 1,000. The twelve
+pairs with inner offsets summing to at most seven are excluded for
+every row. [Proof and replay](span-seven.md)

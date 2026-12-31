@@ -39,7 +39,9 @@ cp "$target" "$source_dir/PascalListedRows.lean" "$source_dir/PascalOffsetBound.
     "$source_dir/PascalSpanFiveComplete.lean" \
     "$source_dir/PascalSpanSixMaps.lean" "$source_dir/PascalSpanSixShort.lean" \
     "$source_dir/PascalSpanSixSmall.lean" "$source_dir/PascalSpanSixTail.lean" \
-    "$source_dir/PascalSpanSixComplete.lean" "$work_dir/"
+    "$source_dir/PascalSpanSixComplete.lean" \
+    "$source_dir/PascalSpanSevenShort.lean" "$source_dir/PascalSpanSevenSmall.lean" \
+    "$source_dir/PascalSpanSevenBounded.lean" "$work_dir/"
 cd "$lean_env"
 lake env sh -ec '
     export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
@@ -54,7 +56,8 @@ lake env sh -ec '
         PascalSpanFiveOtherTail PascalSpanFiveSourceMap PascalSpanFiveMergedCutoff \
         PascalSpanFiveMergedTail PascalSpanFiveUpperTail PascalSpanFiveRepeatedMap \
         PascalSpanFiveRepeatedTail PascalSpanFiveLarge PascalSpanFiveComplete \
-        PascalSpanSixMaps PascalSpanSixShort PascalSpanSixSmall PascalSpanSixTail PascalSpanSixComplete; do
+        PascalSpanSixMaps PascalSpanSixShort PascalSpanSixSmall PascalSpanSixTail PascalSpanSixComplete \
+        PascalSpanSevenShort PascalSpanSevenSmall PascalSpanSevenBounded; do
         lean --root="$1" --trust=0 -DwarningAsError=true \
             -o "$1/$module.olean" "$1/$module.lean"
         leanchecker -v "$module"
