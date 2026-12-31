@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    printf '%s\n' 'Usage: sh replay.sh TOPIC_MATHLIB_ENV' >&2
+    exit 2
+fi
+
+source_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+topic_dir=$(CDPATH= cd -- "$source_dir/../../.." && pwd -P)
+lean_env=$(CDPATH= cd -- "$1" && pwd -P)
+target="$topic_dir/lean/targets/proposition/Target.lean"
+expected=2d891580bd42a53f5efee5c5e584a965a0680fb5908a66a85df99bd1ff4ade00
+actual=$(LC_ALL=C shasum -a 256 "$target" | awk '{print $1}')
+test "$actual" = "$expected"
+for lock in lakefile.toml lake-manifest.json lean-toolchain; do
+    cmp "$topic_dir/lean/environment/$lock" "$lean_env/$lock"
+done
+
+work_dir=$(mktemp -d "${TMPDIR:-/tmp}/pascal-pair-sums.XXXXXXXX")
+trap 'for file in "$work_dir"/*; do if [ -f "$file" ]; then unlink "$file"; fi; done; rmdir "$work_dir"' EXIT
+cp "$target" "$source_dir/PascalListedRows.lean" "$source_dir/PascalOffsetBound.lean" "$work_dir/"
+cd "$lean_env"
+lake env sh -ec '
+    export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+    lean --version
+    for module in Target PascalListedRows PascalOffsetBound; do
+        lean --root="$1" --trust=0 -DwarningAsError=true \
+            -o "$1/$module.olean" "$1/$module.lean"
+        leanchecker -v "$module"
+    done
+' sh "$work_dir"
