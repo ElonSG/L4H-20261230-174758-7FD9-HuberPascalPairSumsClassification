@@ -1,0 +1,7 @@
+SageMath 10.10
+5360n1  basis=[(17 : 65 : 1)]  S=()  x=(17,)
+21440u1  basis=[(11 : 35 : 1)]  S=()  x=(11,)
+3015b1  basis=[(9 : -23 : 1)]  S=(2,)  x=(7, 9, 1161/4)
+192960df1  basis=[(63 : 495 : 1)]  S=()  x=(63,)
+Offset and discriminant-root pairs: [(1, 13), (2, 28), (6, 132), (75, 13185)]
+Collision row, start and common sum: [(19, 4, 54264)]

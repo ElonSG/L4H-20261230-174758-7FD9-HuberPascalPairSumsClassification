@@ -279,3 +279,9 @@ offset excludes an identically zero residual outside Huber's three
 known balanced families. Together with the unequal-shape result, this
 gives $3\sqrt N+O_D(1)$ collision rows through $N$ for every fixed
 span limit $D\ge4$. [Written proof and exact replay](balanced-finiteness.md)
+
+## Span three with a repeated inner index
+
+The collision $\binom ni+\binom n{i+3}=2\binom n{i+2}$ with $i+3\le\lfloor n/2\rfloor$ occurs exactly at $(n,i)=(19,4)$ by the four-curve computation described in [the proof note](span-three.md). The Lean replay checks the reduction and its consequences given the four coordinate lists. Run `python verify-span-three.py` in the SageMath 10.10 Python environment to reproduce [the complete point lists and the exact binomial check](span-three-sage-output.txt).
+
+The same [proof note](span-three.md#the-two-other-possible-inner-pairs) and `PascalAllSpanThree.lean` cover the other two inner pairs. For span three, the complete set of rows is therefore $\{19\}\cup\{v^2-3:v\ge3\}$.
