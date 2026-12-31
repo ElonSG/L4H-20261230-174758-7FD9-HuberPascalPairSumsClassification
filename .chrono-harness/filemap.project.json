@@ -758,6 +758,119 @@
         "role": "data",
         "roots": []
       }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSixComplete.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSixMaps.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSixShort.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSixSmall.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanSixTail.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-six-generate-brackets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-six-small-offsets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-six.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     }
   ]
 }

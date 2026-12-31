@@ -36,7 +36,10 @@ cp "$target" "$source_dir/PascalListedRows.lean" "$source_dir/PascalOffsetBound.
     "$source_dir/PascalSpanFiveMergedCutoff.lean" "$source_dir/PascalSpanFiveMergedTail.lean" \
     "$source_dir/PascalSpanFiveUpperTail.lean" "$source_dir/PascalSpanFiveRepeatedMap.lean" \
     "$source_dir/PascalSpanFiveRepeatedTail.lean" "$source_dir/PascalSpanFiveLarge.lean" \
-    "$source_dir/PascalSpanFiveComplete.lean" "$work_dir/"
+    "$source_dir/PascalSpanFiveComplete.lean" \
+    "$source_dir/PascalSpanSixMaps.lean" "$source_dir/PascalSpanSixShort.lean" \
+    "$source_dir/PascalSpanSixSmall.lean" "$source_dir/PascalSpanSixTail.lean" \
+    "$source_dir/PascalSpanSixComplete.lean" "$work_dir/"
 cd "$lean_env"
 lake env sh -ec '
     export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
@@ -50,7 +53,8 @@ lake env sh -ec '
         PascalClearedResidual PascalSpanFiveShort PascalSpanFiveSmall PascalSpanFiveOther \
         PascalSpanFiveOtherTail PascalSpanFiveSourceMap PascalSpanFiveMergedCutoff \
         PascalSpanFiveMergedTail PascalSpanFiveUpperTail PascalSpanFiveRepeatedMap \
-        PascalSpanFiveRepeatedTail PascalSpanFiveLarge PascalSpanFiveComplete; do
+        PascalSpanFiveRepeatedTail PascalSpanFiveLarge PascalSpanFiveComplete \
+        PascalSpanSixMaps PascalSpanSixShort PascalSpanSixSmall PascalSpanSixTail PascalSpanSixComplete; do
         lean --root="$1" --trust=0 -DwarningAsError=true \
             -o "$1/$module.olean" "$1/$module.lean"
         leanchecker -v "$module"

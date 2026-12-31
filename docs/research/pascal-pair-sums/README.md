@@ -299,3 +299,9 @@ For an outer pair at distance five, the only collision occurs in row
 52 at start 16, with inner offsets 3 and 4. The formal theorem covers
 all ten inner pairs and all nonnegative offsets. [Proof, replay and
 sources](span-five.md)
+
+## Span six
+
+No folded half-row collision has outer indices at distance six.
+`PascalSpanSixComplete.complete` covers all fifteen inner pairs.
+[Proof, replay and sources](span-six.md)
