@@ -246,3 +246,9 @@ positive comparison root, the start window from the binomial
 equality, and the width bound. The Codex GPT-6 coordinator
 derived and formalized this refinement using the earlier
 gap-ratio argument credited above.
+
+For each fixed left-longer shape, the asymptotic line and eventual
+separation of collision offsets are proved in
+PascalCollisionAsymptotic.lean. The consequence is density zero for
+rows with an unequal collision of any fixed bounded span. The written
+argument and exact finite examples give the details. [Asymptotic result](asymptotic.md)
