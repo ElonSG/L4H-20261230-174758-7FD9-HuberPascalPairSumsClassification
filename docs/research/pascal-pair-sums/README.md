@@ -95,3 +95,63 @@ The Codex GPT-6 coordinator developed the offset bound, formalized its
 arithmetic lemmas and wrote and replayed the Rust check. The Codex GPT-6
 older-literature agent supplied the earlier gap-ratio monotonicity
 argument credited above.
+
+## A starting-index bound and an all-row check for left-longer intervals
+
+For arbitrary positive left and right outer gaps \(a,c\) with \(a+c\le d\),
+keep \(v=n-2i-d\ge d\), and write \(L=a(v+d-a)\), \(R=c(v-d+c)\).
+At any collision,
+$$
+(i+v+2)(L-R)\le L(d-1)v.
+$$
+For \(a>c\), \(L-R=(a-c)v+a(d-a)+c(d-c)\).
+In particular the following simpler necessary bound keeps the gap difference.
+$$
+(a-c)(i+v+2)\le a(v+d-a)(d-1).
+$$
+In the notation \(t=v-d\), the [earlier gap-mass reduction](https://github.com/lefttosolve2/open-math-agents/blob/c5e8277e812421f17a60214d653e8efe640e39dc/reductions/oeis-a394957.R1.H2.R2.H2.R2.lean#L180-L219)
+by para1lel uses the same mass weights and a further estimate
+\(n\le2ad(t+2d-a)\) for the left-longer case. The new inequality
+improves the start bound by retaining the gap difference and summing the
+relative changes only between the first and last gap. It also retains
+the original weight difference in the stronger displayed bound.
+
+For the proof take \(z_j=\binom{n+1}{i+j+1}\), a common positive
+multiple of the normalized differences above. Write \(X\) for the
+common sum of left and right gaps after multiplication by \(n+1\).
+Since the \(z_j\) are increasing, \(Lz_0\le X\le Rz_{d-1}\).
+The consecutive binomial relation gives
+$$
+(i+v+d-j)(z_{j+1}-z_j)=(v+d-2j-2)z_{j+1}.
+$$
+For \(0\le j\le d-2\), the left coefficient is at least \(i+v+2\)
+and \(z_{j+1}\le z_{d-1}\). Summing and using
+\(\sum_{j=0}^{d-2}(v+d-2j-2)=(d-1)v\) proves
+\((i+v+2)(z_{d-1}-z_0)\le z_{d-1}(d-1)v\).
+Combine this with \(Lz_0\le Rz_{d-1}\) and cancel the positive
+\(z_{d-1}\). PascalGapBound.lean proves both inequalities from the
+actual binomial collision, including the weight identities and the
+binomial recurrence.
+
+For a boundary check on an actual solution, row 19 has
+\((i,d,a,c,v)=(4,3,2,1,8)\), so \(L=18\), \(R=6\), and the two sides
+of the stronger bound are 168 and 288. This bound permits the known
+sporadic solution.
+
+A separate exact check using the same gap-ratio monotonicity excludes
+left-longer collisions for every admissible start when \(7\le d\le40\)
+and \(d\le v\le d+100\). The checker handles a negative first row by
+strict monotonicity. Otherwise it checks the signs at adjacent starts
+around the first nonpositive residual.
+
+~~~sh
+cargo run --manifest-path asymmetric/Cargo.toml --release --locked -- 40 --left-window
+~~~
+
+~~~text
+span 40: 5117 shapes, 516817 offsets, 3255 initially negative, 513562 adjacent rows, 0 explicit collisions
+~~~
+
+The larger-offset left-longer cases remain outside this finite check.
+For spans through six, see [the separate short-span proof proposal](https://github.com/lefttosolve2/open-math-agents/pull/265007), whose fixed Lean body addresses thirteen residual equations and uses the parent reduction's small-offset cases. This is an external proof contribution.
+[The later right-longer extension](https://github.com/lean4human/L4H-20261230-174758-7FD9-HuberPascalPairSumsClassification/issues/2#issuecomment-8239325670) independently checks spans 61 through 65 using the equivalent offset cutoff. The present left-longer check uses the earlier strict gap-ratio monotonicity credited above.

@@ -19,12 +19,12 @@ done
 
 work_dir=$(mktemp -d "${TMPDIR:-/tmp}/pascal-pair-sums.XXXXXXXX")
 trap 'for file in "$work_dir"/*; do if [ -f "$file" ]; then unlink "$file"; fi; done; rmdir "$work_dir"' EXIT
-cp "$target" "$source_dir/PascalListedRows.lean" "$source_dir/PascalOffsetBound.lean" "$work_dir/"
+cp "$target" "$source_dir/PascalListedRows.lean" "$source_dir/PascalOffsetBound.lean" "$source_dir/PascalGapBound.lean" "$work_dir/"
 cd "$lean_env"
 lake env sh -ec '
     export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
     lean --version
-    for module in Target PascalListedRows PascalOffsetBound; do
+    for module in Target PascalListedRows PascalOffsetBound PascalGapBound; do
         lean --root="$1" --trust=0 -DwarningAsError=true \
             -o "$1/$module.olean" "$1/$module.lean"
         leanchecker -v "$module"

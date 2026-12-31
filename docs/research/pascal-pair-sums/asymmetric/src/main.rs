@@ -74,23 +74,38 @@ enum Pivot {
 }
 
 fn main() {
-    let span_limit: u64 = env::args()
-        .nth(1)
+    let mut args = env::args().skip(1);
+    let span_limit: u64 = args
+        .next()
         .expect("maximum span")
         .parse()
         .expect("integer span");
-    assert!((3..=60).contains(&span_limit));
+    let left_window = match args.next().as_deref() {
+        None => false,
+        Some("--left-window") => true,
+        Some(_) => panic!("expected --left-window"),
+    };
+    assert!(args.next().is_none(), "unexpected arguments");
+    let first_span = if left_window { 7 } else { 3 };
+    assert!((first_span..=60).contains(&span_limit));
     let mut shapes = 0;
     let mut offsets = 0;
     let mut initially_negative = 0;
     let mut adjacent_rows = 0;
     let mut collisions = 0;
-    for span in 3..=span_limit {
+    for span in first_span..=span_limit {
         for left in 1..span {
-            for right in left + 1..=span - left {
+            let right_start = if left_window { 1 } else { left + 1 };
+            let right_end = if left_window {
+                (left - 1).min(span - left)
+            } else {
+                span - left
+            };
+            for right in right_start..=right_end {
                 let shape = Shape { span, left, right };
                 shapes += 1;
-                for offset in span..=shape.last_offset() {
+                let last_offset = if left_window { span + 100 } else { shape.last_offset() };
+                for offset in span..=last_offset {
                     offsets += 1;
                     match shape.search(offset) {
                         Pivot::InitiallyNegative => initially_negative += 1,
