@@ -4,6 +4,24 @@ namespace PascalGapDrop
 
 open scoped BigOperators
 
+theorem normalized_binomial_step {n i m v j : ℕ}
+    (hn : n = 2*i+(m+1)+v) (hj : j ≤ m) :
+    ((n+1).choose (i+(j+1)+1) : ℝ) * ((i : ℝ)+j+2) =
+      ((n+1).choose (i+j+1) : ℝ) * ((i : ℝ)+v+((m : ℝ)+1)-j) := by
+  have h := Nat.choose_succ_right_eq (n+1) (i+j+1)
+  have hs : n+1-(i+j+1) = i+v+(m+1)-j := by omega
+  rw [hs, show i+j+1+1 = i+(j+1)+1 by omega] at h
+  have ht := congrArg (fun k : ℕ => (k : ℝ)) h
+  push_cast [Nat.cast_sub (by omega : j ≤ i+v+(m+1))] at ht
+  convert ht using 1
+  ring
+
+theorem scaled_binomial (n i j : ℕ) :
+    ((n : ℝ)+1) * n.choose (i+j) = ((n+1).choose (i+j+1) : ℝ)*((i : ℝ)+j+1) := by
+  have h := congrArg (fun k : ℕ => (k : ℝ)) (Nat.add_one_mul_choose_eq n (i+j))
+  push_cast at h
+  exact h
+
 private theorem weight_sum (v : ℝ) (m : ℕ) :
     (∑ j ∈ Finset.range m, (v + (m : ℝ) - 2 * (j : ℝ) - 1)) = m * v := by
   induction m with
@@ -121,19 +139,7 @@ theorem binomial_collision_bound_refined {n i m a c v : ℕ}
   have hvr : d ≤ (v : ℝ) := by dsimp [d]; exact_mod_cast hv
   have hrec (j : ℕ) (hj : j ≤ m) :
       z (j+1) * ((i : ℝ)+j+2) = z j * ((i : ℝ)+v+d-j) := by
-    have h := Nat.choose_succ_right_eq (n+1) (i+j+1)
-    have hs : n+1-(i+j+1) = i+v+(m+1)-j := by omega
-    rw [hs] at h
-    have hz : i+j+1+1 = i+(j+1)+1 := by omega
-    have hr : (↑(i+v+(m+1)-j) : ℝ) = (i : ℝ)+v+d-j := by
-      rw [Nat.cast_sub (by omega)]
-      dsimp [d]
-      push_cast
-      ring
-    have h' := congrArg (fun k : ℕ => (k : ℝ)) h
-    rw [Nat.cast_mul, Nat.cast_mul, hr, hz] at h'
-    push_cast at h'
-    convert h' using 1; ring
+    exact normalized_binomial_step hn hj
   have hmono (j : ℕ) (hj : j < m) : z j ≤ z (j+1) := by
     dsimp [z]
     rw [show i+(j+1)+1 = (i+j+1)+1 by omega]
@@ -148,10 +154,7 @@ theorem binomial_collision_bound_refined {n i m a c v : ℕ}
     constructor
     · simpa [Nat.min_eq_left hj] using hmon (Nat.zero_le j)
     · simpa [Nat.min_eq_left hj] using hmon hj
-  have hscale (j : ℕ) : B j = z j * ((i : ℝ)+j+1) := by
-    have h := congrArg (fun k : ℕ => (k : ℝ)) (Nat.add_one_mul_choose_eq n (i+j))
-    push_cast at h
-    exact h
+  have hscale (j : ℕ) : B j = z j * ((i : ℝ)+j+1) := scaled_binomial n i j
   have hchange (j : ℕ) (hj : j ≤ m) :
       B (j+1)-B j = ((v : ℝ)+d-2*j-1)*z j := by
     rw [hscale, hscale, Nat.cast_add, Nat.cast_one]

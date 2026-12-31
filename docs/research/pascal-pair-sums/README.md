@@ -190,3 +190,59 @@ rustc --edition=2021 -O compare-weighted-caps.rs -o compare-weighted-caps
 
 The original per-gap refinement, Lean formalization and cap comparison
 were carried out by the Codex GPT-6 coordinator.
+
+## A bounded-width interval at large offsets
+
+For a left-longer shape \(1\le c<a\), \(a+c\le d\), let \(\rho>1\) be
+the unique positive solution of
+\[
+\sum_{j=0}^{a-1}\rho^j=\sum_{j=d-c}^{d-1}\rho^j.
+\]
+The right sum starts smaller at \(\rho=1\) and eventually dominates
+because it contains \(\rho^{d-1}\). The ratio of the sums is strictly
+increasing, as each exponent on the right exceeds each on the left.
+
+Let \(q_j=\Delta_{j+1}/\Delta_j\) and
+\(\lambda=(v-d+1)/(v-d+3)\). If all \(q_j>\rho\), then
+\(\Delta_j/\rho^j\) increases strictly, forcing the right
+gap sum to exceed the left. If all \(q_j<\rho\), then
+\(\rho^j/\Delta_j\) increases strictly and gives the reverse
+inequality. A collision consequently forces
+\(\min q_j\le\rho\le\max q_j\).
+The adjacent ratio above has both factors decreasing in \(j\).
+They give a lower bound of \(\lambda(i+v+2)/(i+d)\)
+and an upper bound of \((i+v+d)/(i+2)\).
+Solving the two necessary inequalities gives
+\[
+\frac{\lambda(v+2)-\rho d}{\rho-\lambda}
+\le i\le\frac{v+d-2\rho}{\rho-1}.
+\]
+For \(v\ge2d\), the difference of endpoints is at most
+\(4\rho/(\rho-1)^2+d(1+\rho)/(\rho-1)\).
+To see this, use \(v(1-\lambda)=2v/(v-d+3)\le4\)
+and \(\rho-\lambda\ge \rho-1\) when subtracting the endpoints.
+Thus for fixed shape the interval moves with slope \(1/(\rho-1)\)
+and its width stays bounded as \(v\) grows.
+
+For a new offset beyond the previous finite window, take
+\((d,a,c,v)=(7,2,1,108)\). The root solves \(\rho^6-\rho-1=0\).
+Evaluating at \(11347/10000\) and \(11348/10000\) and multiplying
+by \(10^{24}\) gives respectively \(-248312424304505960071\)
+and \(780579094519005220864\). Both endpoints in the displayed
+start interval decrease with \(\rho\) for this shape. Substituting
+the upper root bound in the lower endpoint and the lower root bound
+in the upper endpoint gives \(649\le i\le836\) for integer starts.
+The per-gap bound alone gives \(0\le i\le968\).
+
+Using the exact products \(W_k\) defined above,
+\(W_0+W_7-W_2-W_6\) equals \(6294926163949920\) at \(i=684\)
+and \(-21748694253415680\) at \(i=685\).
+The strict start monotonicity of the gap-sum ratio excludes
+a collision for this shape and offset at every integer start.
+The unrestricted offsets and shapes still require classification.
+
+PascalGeometricWindow.lean proves existence and uniqueness of the
+positive comparison root, the start window from the binomial
+equality, and the width bound. The Codex GPT-6 coordinator
+derived and formalized this refinement using the earlier
+gap-ratio argument credited above.
