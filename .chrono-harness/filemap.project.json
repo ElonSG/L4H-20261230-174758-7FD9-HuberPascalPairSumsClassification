@@ -1,0 +1,763 @@
+{
+  "files": [
+    {
+      "path": ".chrono-harness/filemap.project.json",
+      "owner": "maintenance",
+      "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalAllSpanThree.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalBalancedFiniteness.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalClearedResidual.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalCollisionAsymptotic.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalCollisionFiniteness.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalCollisionQuantitative.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalCollisionStrip.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalGapBound.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalGeometricWindow.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalListedRows.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalOffsetBound.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveComplete.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveLarge.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveMergedCutoff.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveMergedTail.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveOther.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveOtherTail.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveRepeatedMap.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveRepeatedTail.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveShort.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveSmall.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveSourceMap.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFiveUpperTail.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourBridge.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourClassification.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourCutoffs.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourFinite.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourForms.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourLarge.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanFourStrips.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanThreeDescent.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalSpanThreeRows.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/PascalWeightedDrop.lean",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:docs/research/pascal-pair-sums/replay.sh"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/README.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/asymmetric/Cargo.lock",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/asymmetric/Cargo.toml",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/asymmetric/src/main.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/asymptotic.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/balanced-finiteness.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/balanced-leading.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/compare-weighted-caps.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/fixed-shape-finiteness.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/quantitative.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/replay.sh",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-five-generate-brackets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-five-small-offsets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-five.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-four-generate-brackets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-four-small-offsets.rs",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-four.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-three-sage-output.txt",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/span-three.md",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "docs/research/pascal-pair-sums/verify-span-three.py",
+      "owner": "research",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    }
+  ]
+}

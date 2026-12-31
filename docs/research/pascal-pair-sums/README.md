@@ -292,3 +292,10 @@ An outer pair at distance four can collide only with the repeated
 midpoint. Its row is \(n=v^2-4\) for an integer \(v\ge4\). The Lean
 theorem `PascalSpanFour.complete` checks every inner shape and every
 offset. [Proof, replay, and sources](span-four.md)
+
+## Span five
+
+For an outer pair at distance five, the only collision occurs in row
+52 at start 16, with inner offsets 3 and 4. The formal theorem covers
+all ten inner pairs and all nonnegative offsets. [Proof, replay and
+sources](span-five.md)
