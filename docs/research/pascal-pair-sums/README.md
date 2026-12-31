@@ -155,3 +155,38 @@ span 40: 5117 shapes, 516817 offsets, 3255 initially negative, 513562 adjacent r
 The larger-offset left-longer cases remain outside this finite check.
 For spans through six, see [the separate short-span proof proposal](https://github.com/lefttosolve2/open-math-agents/pull/265007), whose fixed Lean body addresses thirteen residual equations and uses the parent reduction's small-offset cases. This is an external proof contribution.
 [The later right-longer extension](https://github.com/lean4human/L4H-20261230-174758-7FD9-HuberPascalPairSumsClassification/issues/2#issuecomment-8239325670) independently checks spans 61 through 65 using the equivalent offset cutoff. The present left-longer check uses the earlier strict gap-ratio monotonicity credited above.
+
+## A separate bound for each left gap
+
+For the same \(a,c,d,v,i\), write \(w_j=v+d-2j-1\).
+Sum the relative changes starting at \(j\) instead of zero. For \(0\le j<a\),
+the coefficients on the right sum to \((d-1-j)(v-j)\), which gives
+\[
+(i+v+2)(z_{d-1}-z_j)\le z_{d-1}(d-1-j)(v-j).
+\]
+Multiply by \(w_j\) and sum over the left interval. The collision gives
+\(\sum_{j=0}^{a-1}w_j z_j\le Rz_{d-1}\), so cancellation yields
+\[
+(i+v+2)(L-R)\le
+\sum_{j=0}^{a-1}w_j(d-1-j)(v-j).
+\]
+Lean proves this from the binomial equality in
+PascalGapDrop.binomial_collision_bound_refined. Each correction is at
+most \((d-1)v\), and Lean also derives the earlier bound.
+
+For row 19, the bound compares \(168\) with \(10\cdot2\cdot8+8\cdot1\cdot7=216\).
+The earlier right side was \(288\). In the finite left-longer window above,
+each of the 516,817 shapes with a fixed offset has fewer possible
+starting indices under the refined inequality. The total number of
+starts admitted by the inequality decreases from 1,713,479,513 to
+1,226,337,371. Every case still admits at least one start under the
+refined inequality. The exact sign replay above excludes actual
+collisions throughout this window.
+
+~~~sh
+rustc --edition=2021 -O compare-weighted-caps.rs -o compare-weighted-caps
+./compare-weighted-caps 40 100
+~~~
+
+The original per-gap refinement, Lean formalization and cap comparison
+were carried out by the Codex GPT-6 coordinator.

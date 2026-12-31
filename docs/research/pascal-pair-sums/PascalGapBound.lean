@@ -1,4 +1,4 @@
-import Mathlib
+import PascalWeightedDrop
 
 namespace PascalGapDrop
 
@@ -75,6 +75,16 @@ theorem left_longer_cap {i v d a c : ℝ}
 #print axioms weighted_collision_bound
 #print axioms left_longer_cap
 
+private theorem interval_sum {B z : ℕ → ℝ} {v d : ℝ} {j len : ℕ}
+    (hstep : ∀ k < len, B (j+k+1) - B (j+k) =
+      (v+d-2*(↑j+↑k)-1)*z (j+k)) :
+    B (j+len) - B j = ∑ k ∈ Finset.range len, (v+d-2*(↑j+↑k)-1)*z (j+k) := by
+  calc
+    _ = ∑ k ∈ Finset.range len, (B (j+(k+1)) - B (j+k)) := by
+      simpa using (Finset.sum_range_sub (fun k => B (j+k)) len).symm
+    _ = _ := Finset.sum_congr rfl fun k hk => by
+      rw [← Nat.add_assoc]; exact hstep _ (Finset.mem_range.mp hk)
+
 private theorem interval_mass {B z : ℕ → ℝ} {v d low high : ℝ} {j len : ℕ}
     (hstep : ∀ k < len, B (j+k+1) - B (j+k) =
       (v+d-2*(↑j+↑k)-1)*z (j+k))
@@ -86,13 +96,7 @@ private theorem interval_mass {B z : ℕ → ℝ} {v d low high : ℝ} {j len : 
       (len : ℝ)*(v+d-2*j-len) := by
     rw [← weight_sum (v+d-2*j-len) len]
     exact Finset.sum_congr rfl fun _ _ => by ring
-  have hbtotal : B (j+len) - B j =
-      ∑ k ∈ Finset.range len, (v+d-2*(↑j+↑k)-1)*z (j+k) := by
-    calc
-      _ = ∑ k ∈ Finset.range len, (B (j+(k+1)) - B (j+k)) := by
-        simpa using (Finset.sum_range_sub (fun k => B (j+k)) len).symm
-      _ = _ := Finset.sum_congr rfl fun k hk => by
-        rw [← Nat.add_assoc]; exact hstep _ (Finset.mem_range.mp hk)
+  have hbtotal := interval_sum hstep
   rw [← total, hbtotal, Finset.sum_mul, Finset.sum_mul]
   constructor
   · exact Finset.sum_le_sum fun k hk =>
@@ -101,7 +105,7 @@ private theorem interval_mass {B z : ℕ → ℝ} {v d low high : ℝ} {j len : 
       mul_le_mul_of_nonneg_left (hb k (Finset.mem_range.mp hk)).2 (hpos k (Finset.mem_range.mp hk))
 
 /-- A shape-sensitive necessary bound for a collision in the admissible half-row. -/
-theorem binomial_collision_bound {n i m a c v : ℕ}
+theorem binomial_collision_bound_refined {n i m a c v : ℕ}
     (hv : m+1 ≤ v) (hn : n = 2*i+(m+1)+v)
     (ha : 0 < a) (hc : 0 < c) (hac : a+c ≤ m+1)
     (he : n.choose i + n.choose (i+(m+1)) =
@@ -109,7 +113,8 @@ theorem binomial_collision_bound {n i m a c v : ℕ}
     let d : ℝ := (m : ℝ)+1
     let L : ℝ := (a : ℝ)*(v+d-a)
     let R : ℝ := (c : ℝ)*(v-d+c)
-    ((i : ℝ)+v+2)*(L-R) ≤ L*m*v := by
+    ((i : ℝ)+v+2)*(L-R) ≤
+      ∑ j ∈ Finset.range a, (v+d-2*(j : ℝ)-1)*((m : ℝ)-j)*(v-j) := by
   let z (j : ℕ) : ℝ := (n+1).choose (i+j+1)
   let B (j : ℕ) : ℝ := ((n : ℝ)+1) * n.choose (i+j)
   let d : ℝ := (m : ℝ)+1
@@ -155,11 +160,8 @@ theorem binomial_collision_bound {n i m a c v : ℕ}
     have hj' : (j : ℝ) ≤ m := by exact_mod_cast hj
     dsimp [d] at hvr ⊢
     linarith
-  obtain ⟨hL, _⟩ := interval_mass (B := B) (z := z) (v := v) (d := d)
-    (low := z 0) (high := z m) (j := 0) (len := a)
+  have hL := interval_sum (B := B) (z := z) (v := v) (d := d) (j := 0) (len := a)
     (fun k hk => by simpa using hchange k (by omega))
-    (fun k hk => by simpa using hnon k (by omega))
-    (fun k hk => by simpa using hends k (by omega))
   let j := m+1-c
   have hjc : j+c = m+1 := by dsimp [j]; omega
   obtain ⟨_, hR⟩ := interval_mass (B := B) (z := z) (v := v) (d := d)
@@ -176,15 +178,74 @@ theorem binomial_collision_bound {n i m a c v : ℕ}
     push_cast at h
     simpa [B, j, mul_add] using h
   have hp : 0 < z m := by dsimp [z]; exact_mod_cast Nat.choose_pos (by omega : i+m+1 ≤ n+1)
-  have ha' : (a : ℝ) ≤ d := by dsimp [d]; exact_mod_cast (show a ≤ m+1 by omega)
-  apply weighted_collision_bound (sum := B a-B 0) (first := z 0) (last := z m)
-  · exact hp
-  · positivity
-  · exact mul_nonneg (by positivity) (by linarith)
-  · simpa using hL
-  · convert hR using 1
-    linarith only [he']
-  · exact normalized_drop hvr hmono (fun k hk => (hends k hk).2) (fun k hk => by simpa only [d, add_assoc] using hrec k hk.le)
+  have hm (j : ℕ) (hj : j < a) :
+      ((i : ℝ)+v+2)*(z m-z j) ≤ z m*((m : ℝ)-j)*(v-j) := by
+    let k := m-j
+    have hjk : j+k = m := by dsimp [k]; omega
+    have hjkr : (j : ℝ)+k = m := by exact_mod_cast hjk
+    have hkr : (k : ℝ) = (m : ℝ)-j := by linarith
+    have h := PascalWeightedDrop.suffix_drop (i := (i : ℝ)) (j := j) (k := k) (z := z)
+      (by linarith : (j : ℝ)+k+1 ≤ (v : ℝ))
+      (fun t ht => hmono (j+t) (by omega))
+      (fun t ht => by rw [hjk]; exact (hends _ (by omega)).2)
+      (fun t ht => by
+        have hr : (i : ℝ)+v+d-↑(j+t) = (i : ℝ)+v+k+1-t := by
+          rw [Nat.cast_add]
+          dsimp only [d]
+          linarith
+        have hh := hrec (j+t) (by omega)
+        rw [hr] at hh
+        simpa only [Nat.cast_add, add_assoc] using hh)
+    simpa only [hjk, hkr] using h
+  have hsum : (∑ j ∈ Finset.range a, ((v : ℝ)+d-2*j-1)) = (a : ℝ)*(v+d-a) := by
+    rw [← weight_sum ((v : ℝ)+d-a) a]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  dsimp only
+  rw [← hsum]
+  have h := PascalWeightedDrop.improved_mass_bound (i := (i : ℝ)) (v := (v : ℝ))
+    (last := z m) (sum := B a-B 0) (rhs := (c : ℝ)*(v-d+c)) (s := Finset.range a)
+    (weight := fun k => (v : ℝ)+d-2*k-1) (value := z)
+    (correction := fun k => ((m : ℝ)-k)*(v-k)) hp (by positivity)
+    (fun k hk => hnon k (by have := Finset.mem_range.mp hk; omega))
+    (by simpa using hL.symm)
+    (by convert hR using 1; linarith only [he'])
+    (fun k hk => by simpa only [mul_assoc] using hm k (Finset.mem_range.mp hk))
+  simpa only [mul_assoc] using h
+
+#print axioms binomial_collision_bound_refined
+
+/-- The earlier common-weight bound follows by replacing each drop by the largest one. -/
+theorem binomial_collision_bound {n i m a c v : ℕ}
+    (hv : m+1 ≤ v) (hn : n = 2*i+(m+1)+v)
+    (ha : 0 < a) (hc : 0 < c) (hac : a+c ≤ m+1)
+    (he : n.choose i + n.choose (i+(m+1)) =
+      n.choose (i+a) + n.choose (i+(m+1-c))) :
+    let d : ℝ := (m : ℝ)+1
+    let L : ℝ := (a : ℝ)*(v+d-a)
+    let R : ℝ := (c : ℝ)*(v-d+c)
+    ((i : ℝ)+v+2)*(L-R) ≤ L*m*v := by
+  let d : ℝ := (m : ℝ)+1
+  have hvr : d ≤ (v : ℝ) := by dsimp [d]; exact_mod_cast hv
+  have hsum : (∑ j ∈ Finset.range a, ((v : ℝ)+d-2*j-1)) = (a : ℝ)*(v+d-a) := by
+    rw [← weight_sum ((v : ℝ)+d-a) a]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  have hb := binomial_collision_bound_refined hv hn ha hc hac he
+  dsimp only at hb ⊢
+  refine hb.trans ?_
+  calc
+    _ = ∑ j ∈ Finset.range a, ((v : ℝ)+d-2*j-1)*(((m : ℝ)-j)*(v-j)) := by
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    _ ≤ ∑ j ∈ Finset.range a, ((v : ℝ)+d-2*j-1)*((m : ℝ)*v) := by
+      apply Finset.sum_le_sum
+      intro j hj
+      have hjm : j ≤ m := by have := Finset.mem_range.mp hj; omega
+      have hjmr : (j : ℝ) ≤ m := by exact_mod_cast hjm
+      have hjr : 0 ≤ (j : ℝ) := by positivity
+      apply mul_le_mul_of_nonneg_left
+      · exact mul_le_mul (by linarith) (by linarith) (by dsimp [d] at hvr; linarith)
+          (by positivity)
+      · dsimp [d] at hvr ⊢; linarith
+    _ = _ := by rw [← Finset.sum_mul, hsum]; ring
 
 #print axioms binomial_collision_bound
 
