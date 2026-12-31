@@ -262,3 +262,11 @@ gives a subpolynomial bound in each such fixed shape. Together with the
 balanced shapes this yields a sharp square-root bound on the number of
 collision rows up to $N$ for any fixed span limit of at least two.
 [Proof and Lean replay](quantitative.md)
+
+## Finitely many collisions at each fixed unequal shape
+
+Clearing the normalized binomial residual gives an affine curve. Its
+points at infinity include the conjugates of the limiting slope. The
+single quadratic case reduces to a cubic with three points at infinity.
+Siegel's theorem proves finiteness for each fixed unequal shape.
+[Written argument and Lean checks](fixed-shape-finiteness.md)
