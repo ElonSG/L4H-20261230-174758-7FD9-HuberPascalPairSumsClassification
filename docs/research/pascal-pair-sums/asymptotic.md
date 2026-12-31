@@ -1,4 +1,4 @@
-# Sparse rows for fixed unequal Pascal collision shapes
+# Sparse rows for bounded-span Pascal collisions
 
 For an admissible collision
 \[
@@ -7,8 +7,8 @@ v=n-2i-d\ge d,
 \]
 fix positive integers \(a,c,d\) with \(a+c\le d\). If \(a\ne c\), the
 set of rows admitting such a collision has natural density zero.
-This also holds for the union over all unequal shapes up to any
-fixed span.
+The balanced case gives a square-root bound, so the same density
+conclusion holds for all shapes up to any fixed span.
 
 ## The asymptotic starting index
 
@@ -97,6 +97,31 @@ start. Also \(v\le n\), so the number of collision rows up to \(N\)
 is \(o(N)\) for this shape. The right-longer orientation has only
 finitely many offsets by the gap-mass bound. A finite union over
 shapes preserves density zero.
+
+## Balanced shapes
+
+When \(a=c\), both gap intervals have the same number of terms. If
+all successive gap ratios exceed one, all gaps in the right
+interval exceed all gaps in the left. If every ratio is less than
+one, the reverse holds. Equality therefore forces the minimum
+adjacent ratio to be at most one and the maximum to be at least one.
+Both factors in the adjacent ratio formula decrease with \(j\).
+At \(j=d-2\) and \(j=0\) respectively, the two inequalities are
+\[
+\frac{(v-d+1)(i+v+2)}{(v-d+3)(i+d)}\le1,\qquad
+1\le\frac{(v+d-3)(i+v+d)}{(v+d-1)(i+2)}.
+\]
+Clearing positive denominators and substituting \(n=2i+v+d\) gives
+\[
+(v-d+2)^2-2\le n\le(v+d-2)^2-2.
+\]
+In particular there are at most \(O(\sqrt N)\) possible offsets for
+rows \(n\le N\) at any fixed balanced shape. At most one start per
+offset is possible by the same strict comparison. Combining this
+with the unequal case proves density zero for rows with any
+collision of bounded span, including the known balanced families.
+At the smallest balanced span \(d=2\), the two bounds coincide with
+Huber's exact family \(n=v^2-2\).
 
 ## An exact check at a fresh offset
 

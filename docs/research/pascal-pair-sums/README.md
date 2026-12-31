@@ -249,6 +249,7 @@ gap-ratio argument credited above.
 
 For each fixed left-longer shape, the asymptotic line and eventual
 separation of collision offsets are proved in
-PascalCollisionAsymptotic.lean. The consequence is density zero for
-rows with an unequal collision of any fixed bounded span. The written
-argument and exact finite examples give the details. [Asymptotic result](asymptotic.md)
+PascalCollisionAsymptotic.lean. The written balanced case gives a
+square-root row count for each such shape. Together the bounds give
+density zero for rows with any collision of fixed bounded span.
+[Asymptotic result and exact examples](asymptotic.md)
